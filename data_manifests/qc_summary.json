@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-11-20T17:33:42.123342",
+  "total_valid_images": 7246,
+  "excluded_count": 10,
+  "phash_threshold": 6,
+  "near_duplicate_images_flagged": 248,
+  "split_counts": {
+    "tomato_bacterial_spot": {
+      "PV-cal-conformal": 107,
+      "PV-cal-prob": 107,
+      "PV-dev": 107,
+      "PV-fit": 1381,
+      "PV-test-ID": 425,
+      "PlantDoc-ext": 107
+    },
+    "tomato_early_blight": {
+      "PV-cal-conformal": 50,
+      "PV-cal-prob": 50,
+      "PV-dev": 50,
+      "PV-fit": 650,
+      "PV-test-ID": 200,
+      "PlantDoc-ext": 83
+    },
+    "tomato_late_blight": {
+      "PV-cal-conformal": 95,
+      "PV-cal-prob": 95,
+      "PV-dev": 95,
+      "PV-fit": 1236,
+      "PV-test-ID": 380,
+      "PlantDoc-ext": 111
+    },
+    "tomato_septoria_leaf_spot": {
+      "PV-cal-conformal": 89,
+      "PV-cal-prob": 89,
+      "PV-dev": 89,
+      "PV-fit": 1150,
+      "PV-test-ID": 354,
+      "PlantDoc-ext": 146
+    }
+  }
+}

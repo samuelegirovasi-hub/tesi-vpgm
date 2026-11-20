@@ -1,0 +1,11 @@
+path,dataset,reason
+data_raw/PlantVillage/Tomato_Late_blight/2c47b891-3c97-48f1-a2cc-5aa53d3a1148___GHLB2 Leaf 9011.JPG,PlantVillage,exact_duplicate_of:data_raw/PlantVillage/Tomato_Late_blight/1a69b38b-c4eb-42c4-9584-bcb14fb8db0c___GHLB2 Leaf 9011.JPG
+data_raw/PlantVillage/Tomato_Late_blight/5de6da85-f8c4-48c4-b463-3e6bd78884cc___GHLB_PS Leaf 24 Day 16.jpg,PlantVillage,exact_duplicate_of:data_raw/PlantVillage/Tomato_Late_blight/3fae9c64-18f0-4a67-9f97-554248bb1bed___GHLB_PS Leaf 24 Day 16.jpg
+data_raw/PlantVillage/Tomato_Late_blight/bd4f09bd-ee85-4ab1-bce0-8cde3fdd7f1b___GHLB_PS Leaf 23.7 Day 13.jpg,PlantVillage,exact_duplicate_of:data_raw/PlantVillage/Tomato_Late_blight/48c55974-9fe9-4f4b-94f7-c8cd127d1e05___GHLB_PS Leaf 23.7 Day 13.jpg
+data_raw/PlantVillage/Tomato_Late_blight/c1775bad-7c02-41fb-bb7d-f8df91d60ac3___GHLB_PS Leaf 23.5 Day 13.jpg,PlantVillage,exact_duplicate_of:data_raw/PlantVillage/Tomato_Late_blight/98586693-fe1f-4ea0-8e27-4501b61cf09b___GHLB_PS Leaf 23.5 Day 13.jpg
+data_raw/PlantVillage/Tomato_Late_blight/d81682aa-746b-4e07-af2b-52ebb6f4c017___GHLB2 Leaf 102.JPG,PlantVillage,exact_duplicate_of:data_raw/PlantVillage/Tomato_Late_blight/d6e6897a-5083-4914-9903-804c5684a956___GHLB2 Leaf 102.JPG
+data_raw/PlantVillage/Tomato_Late_blight/d82b634e-9a19-497b-b698-aaf100d622a1___GHLB_PS Leaf 24 Day 13.jpg,PlantVillage,exact_duplicate_of:data_raw/PlantVillage/Tomato_Late_blight/861d8b00-57a4-46b0-b51a-09d102dbe119___GHLB_PS Leaf 24 Day 13.jpg
+data_raw/PlantVillage/Tomato_Late_blight/e20107e7-137f-400e-817f-5dc4c58e5d70___GHLB2 Leaf 8677.JPG,PlantVillage,exact_duplicate_of:data_raw/PlantVillage/Tomato_Late_blight/5688ea99-c949-41d0-bbab-9cbf0ffb8bcd___GHLB2 Leaf 8677.JPG
+data_raw/PlantVillage/Tomato_Late_blight/e5d707cd-077c-43af-bda9-6138e516ff51___GHLB2 Leaf 8999.JPG,PlantVillage,exact_duplicate_of:data_raw/PlantVillage/Tomato_Late_blight/5f21282c-e2ef-4c4a-ace1-b5701fe7effc___GHLB2 Leaf 8999.JPG
+data_raw/PlantDoc/train/Tomato Septoria leaf spot/Tomato Septoria leaf spot (109).jpg,PlantDoc,exact_duplicate_of:data_raw/PlantDoc/test/Tomato leaf bacterial spot/Tomato leaf bacterial spot (9).jpg
+data_raw/PlantDoc/train/Tomato Septoria leaf spot/Tomato Septoria leaf spot (48).jpg,PlantDoc,exact_duplicate_of:data_raw/PlantDoc/test/Tomato Septoria leaf spot/Tomato Septoria leaf spot (9).jpg

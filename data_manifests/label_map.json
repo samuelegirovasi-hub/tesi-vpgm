@@ -1,0 +1,18 @@
+{
+  "tomato_bacterial_spot": {
+    "PlantVillage": "Tomato_Bacterial_spot",
+    "PlantDoc": "Tomato leaf bacterial spot"
+  },
+  "tomato_early_blight": {
+    "PlantVillage": "Tomato_Early_blight",
+    "PlantDoc": "Tomato Early blight leaf"
+  },
+  "tomato_late_blight": {
+    "PlantVillage": "Tomato_Late_blight",
+    "PlantDoc": "Tomato leaf late blight"
+  },
+  "tomato_septoria_leaf_spot": {
+    "PlantVillage": "Tomato_Septoria_leaf_spot",
+    "PlantDoc": "Tomato Septoria leaf spot"
+  }
+}
