@@ -1,0 +1,13 @@
+# Ignora dataset originali, cache pesante e modelli scaricati
+data_raw/
+cache/
+*.gguf
+*.pth
+*.pt
+
+# Ignora file temporanei di Python e del sistema
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+venv/
