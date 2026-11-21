@@ -1,0 +1,73 @@
+{
+  "primary_seed": 42,
+  "imbalance_ratio_pv_fit": 2.1246,
+  "use_class_weights": true,
+  "canonical_classes": [
+    "tomato_bacterial_spot",
+    "tomato_early_blight",
+    "tomato_late_blight",
+    "tomato_septoria_leaf_spot"
+  ],
+  "temperatures_by_seed": {
+    "42": 0.6703814142996946,
+    "123": 0.5934396940140583,
+    "456": 0.6429024406280004
+  },
+  "pv_dev_summary": {
+    "macro_f1_mean": 0.9303,
+    "macro_f1_std": 0.0049,
+    "top2_recall_mean": 0.9912,
+    "top2_recall_std": 0.0029,
+    "nll_B0_mean": 0.2176,
+    "nll_B1_mean": 0.191
+  },
+  "pv_dev_per_seed": [
+    {
+      "seed": 42,
+      "best_epoch": 17,
+      "dev_macro_f1": 0.9347193002960885,
+      "dev_top2_recall": 0.9941348973607038,
+      "dev_nll_B0": 0.19182369112968445,
+      "dev_nll_B1": 0.1757802516222,
+      "T_opt": 0.6703814142996946
+    },
+    {
+      "seed": 123,
+      "best_epoch": 9,
+      "dev_macro_f1": 0.9249665273911704,
+      "dev_top2_recall": 0.9882697947214076,
+      "dev_nll_B0": 0.24676567316055298,
+      "dev_nll_B1": 0.21042796969413757,
+      "T_opt": 0.5934396940140583
+    },
+    {
+      "seed": 456,
+      "best_epoch": 11,
+      "dev_macro_f1": 0.9312142158916352,
+      "dev_top2_recall": 0.9912023460410557,
+      "dev_nll_B0": 0.21424928307533264,
+      "dev_nll_B1": 0.18670813739299774,
+      "T_opt": 0.6429024406280004
+    }
+  ],
+  "pv_cal_prob_per_seed": [
+    {
+      "seed": 42,
+      "T_opt": 0.6703814142996946,
+      "cal_nll_B0": 0.16748303174972534,
+      "cal_nll_B1": 0.1472790390253067
+    },
+    {
+      "seed": 123,
+      "T_opt": 0.5934396940140583,
+      "cal_nll_B0": 0.22334803640842438,
+      "cal_nll_B1": 0.18257366120815277
+    },
+    {
+      "seed": 456,
+      "T_opt": 0.6429024406280004,
+      "cal_nll_B0": 0.19439397752285004,
+      "cal_nll_B1": 0.1660652458667755
+    }
+  ]
+}
