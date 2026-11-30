@@ -2,8 +2,8 @@
   "backbone": "mobilenet_v3_small",
   "weights": "IMAGENET1K_V1",
   "feature_dim": 576,
-  "num_images": 7246,
-  "extraction_time_sec": 86.9,
+  "num_images": 7234,
+  "extraction_time_sec": 90.33,
   "canonical_classes": [
     "tomato_bacterial_spot",
     "tomato_early_blight",

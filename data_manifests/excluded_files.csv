@@ -9,3 +9,15 @@ data_raw/PlantVillage/Tomato_Late_blight/e20107e7-137f-400e-817f-5dc4c58e5d70___
 data_raw/PlantVillage/Tomato_Late_blight/e5d707cd-077c-43af-bda9-6138e516ff51___GHLB2 Leaf 8999.JPG,PlantVillage,exact_duplicate_of:data_raw/PlantVillage/Tomato_Late_blight/5f21282c-e2ef-4c4a-ace1-b5701fe7effc___GHLB2 Leaf 8999.JPG
 data_raw/PlantDoc/train/Tomato Septoria leaf spot/Tomato Septoria leaf spot (109).jpg,PlantDoc,exact_duplicate_of:data_raw/PlantDoc/test/Tomato leaf bacterial spot/Tomato leaf bacterial spot (9).jpg
 data_raw/PlantDoc/train/Tomato Septoria leaf spot/Tomato Septoria leaf spot (48).jpg,PlantDoc,exact_duplicate_of:data_raw/PlantDoc/test/Tomato Septoria leaf spot/Tomato Septoria leaf spot (9).jpg
+data_raw/PlantDoc/test/Tomato leaf bacterial spot/Tomato leaf bacterial spot (1).jpg,PlantDoc,manual_qc_non_photographic_slide_or_text
+data_raw/PlantDoc/train/Tomato leaf bacterial spot/Tomato leaf bacterial spot (18).jpg,PlantDoc,manual_qc_non_photographic_slide_or_text
+data_raw/PlantDoc/train/Tomato leaf bacterial spot/Tomato leaf bacterial spot (23).jpg,PlantDoc,manual_qc_non_photographic_slide_or_text
+data_raw/PlantDoc/train/Tomato leaf bacterial spot/Tomato leaf bacterial spot (43).jpg,PlantDoc,manual_qc_non_photographic_slide_or_text
+data_raw/PlantDoc/train/Tomato leaf bacterial spot/Tomato leaf bacterial spot (44).jpg,PlantDoc,manual_qc_non_photographic_slide_or_text
+data_raw/PlantDoc/train/Tomato leaf bacterial spot/Tomato leaf bacterial spot (45).jpg,PlantDoc,manual_qc_non_photographic_slide_or_text
+data_raw/PlantDoc/test/Tomato Early blight leaf/Tomato Early blight leaf (1).jpg,PlantDoc,manual_qc_non_photographic_slide_or_text
+data_raw/PlantDoc/train/Tomato Early blight leaf/Tomato Early blight leaf (58).jpg,PlantDoc,manual_qc_non_photographic_slide_or_text
+data_raw/PlantDoc/test/Tomato Septoria leaf spot/Tomato Septoria leaf spot (1).jpg,PlantDoc,manual_qc_non_photographic_slide_or_text
+data_raw/PlantDoc/train/Tomato Septoria leaf spot/Tomato Septoria leaf spot (111).jpg,PlantDoc,manual_qc_non_photographic_slide_or_text
+data_raw/PlantDoc/train/Tomato Septoria leaf spot/Tomato Septoria leaf spot (115).jpg,PlantDoc,manual_qc_non_photographic_slide_or_text
+data_raw/PlantDoc/train/Tomato Septoria leaf spot/Tomato Septoria leaf spot (3).jpg,PlantDoc,manual_qc_non_photographic_slide_or_text

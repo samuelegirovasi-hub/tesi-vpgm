@@ -1,7 +1,7 @@
 {
   "created_at": "2026-11-20T17:33:42.123342",
-  "total_valid_images": 7246,
-  "excluded_count": 10,
+  "total_valid_images": 7234,
+  "excluded_count": 22,
   "phash_threshold": 6,
   "near_duplicate_images_flagged": 248,
   "split_counts": {
@@ -11,7 +11,7 @@
       "PV-dev": 107,
       "PV-fit": 1381,
       "PV-test-ID": 425,
-      "PlantDoc-ext": 107
+      "PlantDoc-ext": 101
     },
     "tomato_early_blight": {
       "PV-cal-conformal": 50,
@@ -19,7 +19,7 @@
       "PV-dev": 50,
       "PV-fit": 650,
       "PV-test-ID": 200,
-      "PlantDoc-ext": 83
+      "PlantDoc-ext": 81
     },
     "tomato_late_blight": {
       "PV-cal-conformal": 95,
@@ -35,7 +35,8 @@
       "PV-dev": 89,
       "PV-fit": 1150,
       "PV-test-ID": 354,
-      "PlantDoc-ext": 146
+      "PlantDoc-ext": 142
     }
-  }
+  },
+  "updated_at": "2026-11-22T11:44:20.227375"
 }

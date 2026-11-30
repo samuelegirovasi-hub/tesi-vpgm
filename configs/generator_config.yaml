@@ -1,0 +1,348 @@
+# ==============================================================================
+# generator_config.yaml — Configurazione deterministica fonti S (meteo) e N (note)
+# Progetto di Tesi vPGM / BayesVPGM (Samuele Girovasi)
+# ==============================================================================
+
+metadata:
+  version: "1.1.0"
+  master_seed: 202603
+  language_notes: "en_controlled"
+  agronomic_references:
+    - id: "[11]"
+      source: "NC State Extension — Early Blight of Tomato"
+    - id: "[12]"
+      source: "NC State Extension — Tomato Late Blight"
+    - id: "[13]"
+      source: "NC State Extension — Septoria Leaf Spot of Tomato"
+    - id: "[14]"
+      source: "University of Minnesota Extension — Tomato leaf spot diseases"
+
+# Ordine canonico fisso: mappatura tra manifest.csv (con prefisso) e JSON (senza prefisso)
+classes:
+  canonical_order:
+    - "bacterial_spot"
+    - "early_blight"
+    - "late_blight"
+    - "septoria_leaf_spot"
+  manifest_to_short:
+    tomato_bacterial_spot: "bacterial_spot"
+    tomato_early_blight: "early_blight"
+    tomato_late_blight: "late_blight"
+    tomato_septoria_leaf_spot: "septoria_leaf_spot"
+
+# Coppie confondenti fisse (indipendenti dalle predizioni di qualsiasi modello)
+confounding_pairs:
+  bacterial_spot: "septoria_leaf_spot"
+  septoria_leaf_spot: "bacterial_spot"
+  early_blight: "late_blight"
+  late_blight: "early_blight"
+
+# Protocollo di costruzione record per partizione
+split_protocol:
+  paired_splits:
+    - "PV-fit"
+    - "PV-dev"
+    - "PV-test-ID"
+    - "PlantDoc-ext"
+  single_balanced_splits:
+    - "PV-cal-conformal"
+    - "PV-cal-prob"
+  discordance_prevalence: 0.50
+  discordance_source_split:
+    weather_only: 0.50
+    note_only: 0.50
+  subsets:
+    pilot_pv_dev:
+      total_cases: 50          # 25 coerenti + 25 discordanti (12-13 per classe, 1 variante/immagine)
+      seed: 101
+    cal_prob_llm:
+      per_class: 20            # 80 casi totali su PV-cal-prob (1 variante bilanciata/immagine -> 240 gen vPGM)
+      seed: 102
+    test_id_llm_ordinary:
+      per_class: 20            # 80 immagini appaiate = 160 record (960 gen B3+B4)
+      seed: 103
+    test_id_llm_reduced:
+      per_class: 15            # 60 immagini appaiate = 120 record (piano ridotto)
+      seed: 103
+    ext_llm_ordinary:
+      per_class: 20            # 80 immagini PlantDoc appaiate = 160 record (960 gen B3+B4)
+      seed: 104
+    ext_llm_reduced:
+      per_class: 15            # 60 immagini PlantDoc appaiate = 120 record (piano ridotto)
+      seed: 104
+    intra_class_swap_pv_dev:
+      total_cases: 50          # Scambio di una fonte tra 2 immagini della stessa classe (controllo discordanza)
+      seed: 105
+
+# ------------------------------------------------------------------------------
+# VARIABILI AMBIENTALI S (ultime 24h)
+# ------------------------------------------------------------------------------
+weather:
+  variables:
+    temperature_c:
+      min: 8.0
+      max: 35.0
+      unit: "C"
+      decimals: 1
+    relative_humidity_pct:
+      min: 35.0
+      max: 100.0
+      unit: "%"
+      decimals: 1
+    leaf_wetness_h:
+      min: 0.0
+      max: 24.0
+      unit: "h"
+      decimals: 1
+
+  sampling:
+    truncated_normal_weight: 0.85
+    uniform_weight: 0.15
+    gaussian_noise_std_fraction: 0.03   # invariato # sigma = 3% dell'ampiezza del dominio fisico + clipping
+    missing_rate: 0.10                  # invariato # 10% missing per singola variabile con flag esplicito   
+
+  profiles:
+      bacterial_spot:
+        temperature_c:         { mean: 26.0, std: 1.8 }
+        relative_humidity_pct: { mean: 84.0, std: 4.5 }
+        leaf_wetness_h:        { mean: 9.0,  std: 1.8 }
+      early_blight:
+        temperature_c:         { mean: 25.0, std: 2.0 }
+        relative_humidity_pct: { mean: 82.0, std: 5.0 }
+        leaf_wetness_h:        { mean: 8.0,  std: 1.8 }
+      late_blight:
+        temperature_c:         { mean: 18.0, std: 1.8 }
+        relative_humidity_pct: { mean: 93.0, std: 3.5 }
+        leaf_wetness_h:        { mean: 14.0, std: 1.8 }
+      septoria_leaf_spot:
+        temperature_c:         { mean: 23.0, std: 1.8 }
+        relative_humidity_pct: { mean: 88.0, std: 4.0 }
+        leaf_wetness_h:        { mean: 11.0, std: 1.8 }
+
+# ------------------------------------------------------------------------------
+# NOTE AGRONOMICHE N (ontologia condivisa a 9 attributi, inglese controllato)
+# ------------------------------------------------------------------------------
+notes:
+  initial_attributes_range: [3, 4]      # Campiona 3 o 4 attributi, poi applica omission_rate (25%) -> 2..4 finali
+  min_final_attributes: 2
+  max_final_attributes: 4
+  omission_rate: 0.25
+  word_count_range: [20, 40]
+
+  # Lista dei 9 attributi dell'ontologia condivisa
+  attribute_names:
+    - "size"
+    - "shape"
+    - "color"
+    - "center"
+    - "halo"
+    - "distribution"
+    - "canopy_position"
+    - "coalescence"
+    - "expansion_speed"
+
+  # Distribuzioni sovrapposte per classe (ogni riga somma esattamente a 1.00)
+  attribute_probabilities:
+    size:
+      values: ["small", "medium", "large"]
+      bacterial_spot:     [0.70, 0.25, 0.05]
+      early_blight:       [0.15, 0.55, 0.30]
+      late_blight:        [0.10, 0.30, 0.60]
+      septoria_leaf_spot: [0.75, 0.20, 0.05]
+
+    shape:
+      values: ["round", "angular", "irregular"]
+      bacterial_spot:     [0.30, 0.55, 0.15]
+      early_blight:       [0.55, 0.15, 0.30]
+      late_blight:        [0.10, 0.15, 0.75]
+      septoria_leaf_spot: [0.70, 0.20, 0.10]
+
+    color:
+      values: ["dark_brown", "brown_tan", "water_soaked_dark"]
+      bacterial_spot:     [0.65, 0.20, 0.15]
+      early_blight:       [0.55, 0.35, 0.10]
+      late_blight:        [0.20, 0.10, 0.70]
+      septoria_leaf_spot: [0.45, 0.45, 0.10]
+
+    center:
+      values: ["uniform_dark", "pale_gray", "concentric_ringed", "watery_collapsed"]
+      bacterial_spot:     [0.65, 0.20, 0.05, 0.10]
+      early_blight:       [0.25, 0.10, 0.60, 0.05]
+      late_blight:        [0.20, 0.10, 0.05, 0.65]
+      septoria_leaf_spot: [0.20, 0.65, 0.10, 0.05]
+
+    halo:
+      values: ["yellow_halo", "pale_margin", "dark_border", "none_distinct"]
+      bacterial_spot:     [0.50, 0.10, 0.15, 0.25]
+      early_blight:       [0.45, 0.10, 0.20, 0.25]
+      late_blight:        [0.10, 0.65, 0.05, 0.20]
+      septoria_leaf_spot: [0.20, 0.10, 0.55, 0.15]
+
+    distribution:
+      values: ["scattered", "dense_numerous", "patchy_clustered"]
+      bacterial_spot:     [0.55, 0.25, 0.20]
+      early_blight:       [0.45, 0.15, 0.40]
+      late_blight:        [0.20, 0.15, 0.65]
+      septoria_leaf_spot: [0.25, 0.60, 0.15]
+
+    canopy_position:
+      values: ["lower_older_leaves", "mid_canopy", "upper_or_widespread"]
+      bacterial_spot:     [0.30, 0.40, 0.30]
+      early_blight:       [0.65, 0.25, 0.10]
+      late_blight:        [0.20, 0.35, 0.45]
+      septoria_leaf_spot: [0.65, 0.25, 0.10]
+
+    coalescence:
+      values: ["mostly_discrete", "occasionally_merging", "broadly_coalescing"]
+      bacterial_spot:     [0.55, 0.35, 0.10]
+      early_blight:       [0.30, 0.45, 0.25]
+      late_blight:        [0.10, 0.25, 0.65]
+      septoria_leaf_spot: [0.45, 0.40, 0.15]
+
+    expansion_speed:
+      values: ["slow", "moderate", "rapid"]
+      bacterial_spot:     [0.45, 0.45, 0.10]
+      early_blight:       [0.40, 0.45, 0.15]
+      late_blight:        [0.05, 0.20, 0.75]
+      septoria_leaf_spot: [0.35, 0.50, 0.15]
+
+  # Sinonimi condivisi tra tutte le classi per verbalizzare ciascun attributo
+  verbalization_clauses:
+    size:
+      small:
+        - "lesions remain small and pinpoint-like across the blade"
+        - "spots are mostly small and compact in diameter"
+      medium:
+        - "lesions are medium-sized across the leaf surface"
+        - "spots have reached a moderate size on affected tissue"
+      large:
+        - "lesions are noticeably large and cover broad leaf portions"
+        - "affected areas form wide, sizeable patches on the foliage"
+
+    shape:
+      round:
+        - "lesion outlines appear mostly circular and well-rounded"
+        - "spots show a predominantly round silhouette"
+      angular:
+        - "spot edges look somewhat angular and vein-bounded"
+        - "lesion borders tend to be slightly angular in outline"
+      irregular:
+        - "affected patches display uneven and irregular contours"
+        - "lesions show ragged, irregular shapes across the tissue"
+
+    color:
+      dark_brown:
+        - "damaged spots appear dark brown to nearly black"
+        - "tissue inside the spots shows a deep dark brown tone"
+      brown_tan:
+        - "lesions display a dull brown to tan discoloration"
+        - "affected spots show medium brown and muted tan tones"
+      water_soaked_dark:
+        - "patches look dark olive-brown with a water-soaked sheen"
+        - "damaged zones appear dark, damp, and water-soaked"
+
+    center:
+      uniform_dark:
+        - "lesion centers remain uniformly dark and necrotic"
+        - "spot interiors look evenly darkened without distinct rings"
+      pale_gray:
+        - "several lesion centers appear noticeably pale or grayish-tan"
+        - "older spot interiors have faded to a light grayish center"
+      concentric_ringed:
+        - "mature lesions show faint concentric rings inside the center"
+        - "some larger spots display subtle ringed patterns internally"
+      watery_collapsed:
+        - "lesion interiors look soft, collapsed, and slightly translucent"
+        - "central tissue appears watersoaked and rapidly collapsing"
+
+    halo:
+      yellow_halo:
+        - "surrounding tissue shows a mild yellowish halo around spots"
+        - "a faint chlorotic yellow ring borders several lesions"
+      pale_margin:
+        - "a pale greenish-white margin is visible along lesion borders"
+        - "affected patches are edged by a diffuse pale border"
+      dark_border:
+        - "spots are framed by a narrow dark brown rim"
+        - "lesion edges show a crisp, darker brown boundary"
+      none_distinct:
+        - "lesion borders blend gradually without a pronounced halo"
+        - "no distinct colored ring separates spots from healthy tissue"
+
+    distribution:
+      scattered:
+        - "lesions are scattered unevenly across the leaf blade"
+        - "spots appear sparsely distributed over the foliage"
+      dense_numerous:
+        - "numerous spots are densely crowded across the leaf surface"
+        - "many lesions appear tightly packed over affected leaflets"
+      patchy_clustered:
+        - "damaged areas are grouped in localized, irregular clusters"
+        - "lesions tend to cluster into broad affected sectors"
+
+    canopy_position:
+      lower_older_leaves:
+        - "symptoms are concentrated mainly on lower, older foliage"
+        - "damage is most evident on mature leaves near the base"
+      mid_canopy:
+        - "lesions are observed mostly across the middle canopy"
+        - "affected foliage appears primarily in the mid-plant zone"
+      upper_or_widespread:
+        - "symptoms extend upward and appear widespread across the canopy"
+        - "lesions are visible on both mid and upper foliage"
+
+    coalescence:
+      mostly_discrete:
+        - "individual lesions remain mostly separate and discrete"
+        - "spots rarely touch and stay clearly separated"
+      occasionally_merging:
+        - "adjacent spots occasionally merge into slightly wider marks"
+        - "some neighboring lesions have begun coalescing locally"
+      broadly_coalescing:
+        - "neighboring patches merge broadly into extensive necrotic areas"
+        - "lesions coalesce rapidly into large darkened necrotic sectors"
+
+    expansion_speed:
+      slow:
+        - "lesion progression has appeared relatively slow over recent days"
+        - "spot enlargement looks gradual with limited day-to-day spread"
+      moderate:
+        - "symptom spread has been steady and moderate over the past days"
+        - "lesions are expanding at a moderate pace across leaflets"
+      rapid:
+        - "lesion expansion has been rapid over the last two days"
+        - "affected zones are spreading quickly across surrounding tissue"
+
+  # Frasi neutre di chiusura usate solo se la nota generata scende sotto 20 parole
+  neutral_fillers:
+    - "Visual field inspection was recorded during routine foliage monitoring."
+    - "Observations refer strictly to visible leaf symptoms without lab testing."
+    - "Notes summarize external foliar appearance observed during standard scouting."
+
+  # Lista nera regex (case-insensitive): zero occorrenze ammesse nell'input dei modelli
+  forbidden_patterns:
+    - "\\bbacterial\\b"
+    - "\\bbacteri(um|a)\\b"
+    - "\\bxanthomonas\\b"
+    - "\\bearly\\s+blight\\b"
+    - "\\blate\\s+blight\\b"
+    - "\\bblight(ed)?\\b"
+    - "\\balternaria\\b"
+    - "\\bphytophthora\\b"
+    - "\\bseptoria\\b"
+    - "\\blycopersici\\b"
+    - "\\bpathogen\\b"
+    - "\\bfung(al|us|i)\\b"
+    - "\\boomycete\\b"
+    - "\\btarget\\s+spot\\b"
+    - "\\bbull['’]?s[-\\s]?eye\\b"
+    - "\\bpycnidi(a|um)\\b"
+    - "\\bdiagnos(is|ed|tic)\\b"
+    - "\\btomato_\\w+\\b"
+
+# Soglie del Cancello 3 (audit anti-contaminazione su PV-fit -> PV-dev, solo D=0)
+audit_thresholds:
+  unimodal_macro_f1_min: 0.40
+  unimodal_macro_f1_max: 0.80
+  unimodal_macro_f1_critical_leakage: 0.90
+  blind_inspection_notes_per_class: 10
