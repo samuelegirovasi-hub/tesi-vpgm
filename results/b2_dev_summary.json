@@ -1,0 +1,140 @@
+{
+  "config_version": "1.1.0",
+  "best_C_Y": 0.1,
+  "best_C_D": 10.0,
+  "n_features": 167,
+  "pv_dev_grid_search": [
+    {
+      "C": 0.01,
+      "Y_dev_nll": 0.15146097829487828,
+      "Y_dev_brier": 0.08211052370194308,
+      "Y_dev_macro_f1": 0.9390022323926674,
+      "D_dev_nll": 0.6248169301808582,
+      "D_dev_auroc": 0.7344665078559696,
+      "D_dev_auprc": 0.7090646205230398
+    },
+    {
+      "C": 0.1,
+      "Y_dev_nll": 0.1409322088518656,
+      "Y_dev_brier": 0.07838046039057922,
+      "Y_dev_macro_f1": 0.9433832157601307,
+      "D_dev_nll": 0.5938416300946959,
+      "D_dev_auroc": 0.7612894625949209,
+      "D_dev_auprc": 0.735513296603296
+    },
+    {
+      "C": 1.0,
+      "Y_dev_nll": 0.14982139755119234,
+      "Y_dev_brier": 0.07784881019625073,
+      "Y_dev_macro_f1": 0.9477604805283121,
+      "D_dev_nll": 0.5890381304343348,
+      "D_dev_auroc": 0.7649186023512011,
+      "D_dev_auprc": 0.7410291762463975
+    },
+    {
+      "C": 10.0,
+      "Y_dev_nll": 0.19189689643258,
+      "Y_dev_brier": 0.08318492306209478,
+      "Y_dev_macro_f1": 0.946365519167554,
+      "D_dev_nll": 0.5888358059403778,
+      "D_dev_auroc": 0.7648670032077468,
+      "D_dev_auprc": 0.7415076578245031
+    }
+  ],
+  "pv_dev_paired_delta_p_mismatch": {
+    "mean": 0.2077,
+    "median": 0.1298,
+    "frac_positive": 0.8504
+  },
+  "pv_dev_source_ablations": [
+    {
+      "Configurazione": "Solo visivo (logit B0)",
+      "n_feat": 4,
+      "C_Y": 0.01,
+      "Y_nll": 0.17099073299850384,
+      "Y_brier": 0.09197275847760653,
+      "Y_macro_f1": 0.9348246532239484,
+      "C_D": 0.01,
+      "D_nll": 0.6931471805599453,
+      "D_auroc": 0.5,
+      "D_auprc": 0.5
+    },
+    {
+      "Configurazione": "Visivo + Meteo (S)",
+      "n_feat": 22,
+      "C_Y": 0.01,
+      "Y_nll": 0.16738505323216202,
+      "Y_brier": 0.08912029916143871,
+      "Y_macro_f1": 0.9437904442555136,
+      "C_D": 0.01,
+      "D_nll": 0.6625691781128447,
+      "D_auroc": 0.6459008780454245,
+      "D_auprc": 0.652002866592656
+    },
+    {
+      "Configurazione": "Visivo + Nota (N)",
+      "n_feat": 149,
+      "C_Y": 0.1,
+      "Y_nll": 0.1424691077858366,
+      "Y_brier": 0.08132269631539585,
+      "Y_macro_f1": 0.9417673926380146,
+      "C_D": 10.0,
+      "D_nll": 0.6374835925767504,
+      "D_auroc": 0.6756133848178121,
+      "D_auprc": 0.7127771866687311
+    },
+    {
+      "Configurazione": "Tutte le fonti (B2)",
+      "n_feat": 167,
+      "C_Y": 0.1,
+      "Y_nll": 0.1409322088518656,
+      "Y_brier": 0.07838046039057922,
+      "Y_macro_f1": 0.9433832157601307,
+      "C_D": 10.0,
+      "D_nll": 0.5888358059403778,
+      "D_auroc": 0.7648670032077468,
+      "D_auprc": 0.7415076578245031
+    }
+  ],
+  "pv_dev_intra_class_swap": {
+    "table": [
+      {
+        "Gruppo (PV-dev)": "Coerenti originali (D=0)",
+        "n": 341,
+        "mean": 0.4048,
+        "median": 0.3989,
+        "frac_ge_0_5": 0.3226
+      },
+      {
+        "Gruppo (PV-dev)": "Scambio intra-classe \u2014 TUTTI (D=0)",
+        "n": 50,
+        "mean": 0.4303,
+        "median": 0.433,
+        "frac_ge_0_5": 0.42
+      },
+      {
+        "Gruppo (PV-dev)": "  - scambio solo meteo",
+        "n": 25,
+        "mean": 0.4397,
+        "median": 0.5155,
+        "frac_ge_0_5": 0.52
+      },
+      {
+        "Gruppo (PV-dev)": "  - scambio solo nota",
+        "n": 25,
+        "mean": 0.421,
+        "median": 0.4117,
+        "frac_ge_0_5": 0.32
+      },
+      {
+        "Gruppo (PV-dev)": "Discordanti reali (D=1)",
+        "n": 341,
+        "mean": 0.6124,
+        "median": 0.6227,
+        "frac_ge_0_5": 0.695
+      }
+    ],
+    "macro_f1_Y": 0.9187,
+    "nll_Y": 0.2338
+  }
+}
