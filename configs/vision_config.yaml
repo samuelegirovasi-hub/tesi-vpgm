@@ -1,0 +1,29 @@
+config_version: "1.1.0"
+backbone: "mobilenet_v3_small"
+weights: "IMAGENET1K_V1"
+embedding_dim: 576
+allowed_splits:
+  - "PV-fit"
+  - "PV-dev"
+  - "PV-cal-prob"
+  - "PV-cal-conformal"
+canonical_classes:
+  - "tomato_bacterial_spot"
+  - "tomato_early_blight"
+  - "tomato_late_blight"
+  - "tomato_septoria_leaf_spot"
+training:
+  seeds: [42, 123, 456]
+  primary_seed: 42
+  batch_size: 32
+  feature_batch_size: 64
+  max_epochs: 30
+  patience: 5
+  lr: 0.001
+  weight_decay: 0.0001
+  imbalance_ratio_threshold: 1.5
+evaluation:
+  ece_n_bins: 10
+  bootstrap_n_resamples: 2000
+  bootstrap_seed: 42
+  ci_alpha: 0.05

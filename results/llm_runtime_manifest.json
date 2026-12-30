@@ -1,0 +1,38 @@
+{
+  "recorded_at_utc": "2026-12-15T15:39:40.470137+00:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.15.2",
+  "hardware": {
+    "cpu_name": "AMD Ryzen 7 5700U with Radeon Graphics",
+    "physical_cores": 8,
+    "logical_processors": 16,
+    "total_ram_gb": 15.35,
+    "ram_80pct_limit_gb": 12.28
+  },
+  "llama_cpp": {
+    "server_executable_relpath": "bin/llama_cpp/llama-server.exe",
+    "version_output": "version: 1.1.1-dev (build 13335, commit c873d177e)\nbuilt with Clang 22.1.8 for Windows x86_64",
+    "sha256": "183d46bb17e1882673a7ace0047a6e9eae12603b18394c456dbb5b158b5bb893",
+    "size_mb": 0.01
+  },
+  "model": {
+    "filename": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "relpath": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "size_mb": 1065.56
+  },
+  "runtime_defaults": {
+    "host": "127.0.0.1",
+    "port": 8080,
+    "threads": 8,
+    "ctx_size": 2048,
+    "temperature": 0.5,
+    "top_p": 0.95,
+    "max_new_tokens": 160,
+    "seeds": [
+      101,
+      202,
+      303
+    ]
+  }
+}

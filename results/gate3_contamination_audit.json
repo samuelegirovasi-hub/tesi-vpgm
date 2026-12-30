@@ -1,23 +1,81 @@
 {
+  "generated_at_utc": "2026-12-29T16:54:22.012979+00:00",
+  "git_commit": "d254f0de81fad9b77b9e19102a308f31597eb321",
+  "manifest_sha256": "4a8515e6307ac01e17cb69e18ad8409809fef6005c022ce171e961952037de69",
   "config_version": "1.1.0",
+  "n_pv_fit_d0": 4392,
+  "n_pv_dev_d0": 348,
   "regex_violations": 0,
-  "weather_unimodal_macro_f1_by_C": {
-    "0.01": 0.47233985423858843,
-    "0.1": 0.49304175562770824,
-    "1.0": 0.49879719378768206,
-    "10.0": 0.49664312295891244
+  "opaque_id_violations": 0,
+  "weather_unimodal_standard": {
+    "macro_f1_by_C": {
+      "0.01": 0.455104,
+      "0.1": 0.482679,
+      "1.0": 0.48247,
+      "10.0": 0.48104
+    },
+    "macro_f1_at_C1": 0.48247,
+    "macro_f1_max": 0.482679,
+    "per_class_f1_at_C1": {
+      "bacterial_spot": 0.6292,
+      "early_blight": 0.0339,
+      "late_blight": 0.77,
+      "septoria_leaf_spot": 0.4968
+    }
   },
-  "note_unimodal_macro_f1_by_C": {
-    "0.01": 0.5902745948444257,
-    "0.1": 0.6008905680114025,
-    "1.0": 0.6136425526887258,
-    "10.0": 0.6136425526887258
+  "weather_unimodal_balanced": {
+    "macro_f1_by_C": {
+      "0.01": 0.572261,
+      "0.1": 0.596664,
+      "1.0": 0.600261,
+      "10.0": 0.600261
+    },
+    "macro_f1_at_C1": 0.600261,
+    "macro_f1_max": 0.600261,
+    "per_class_f1_at_C1": {
+      "bacterial_spot": 0.5683,
+      "early_blight": 0.5036,
+      "late_blight": 0.7736,
+      "septoria_leaf_spot": 0.5556
+    }
+  },
+  "note_unimodal_standard": {
+    "macro_f1_by_C": {
+      "0.01": 0.539909,
+      "0.1": 0.614602,
+      "1.0": 0.616162,
+      "10.0": 0.612759
+    },
+    "macro_f1_at_C1": 0.616162,
+    "macro_f1_max": 0.616162,
+    "per_class_f1_at_C1": {
+      "bacterial_spot": 0.5837,
+      "early_blight": 0.5055,
+      "late_blight": 0.7959,
+      "septoria_leaf_spot": 0.5795
+    }
+  },
+  "note_unimodal_balanced": {
+    "macro_f1_by_C": {
+      "0.01": 0.638241,
+      "0.1": 0.62224,
+      "1.0": 0.628679,
+      "10.0": 0.628679
+    },
+    "macro_f1_at_C1": 0.628679,
+    "macro_f1_max": 0.638241,
+    "per_class_f1_at_C1": {
+      "bacterial_spot": 0.5756,
+      "early_blight": 0.5455,
+      "late_blight": 0.7937,
+      "septoria_leaf_spot": 0.6
+    }
   },
   "gate3_passed": true,
   "note_word_count_stats": {
     "min": 20,
-    "mean": 28.43,
+    "mean": 28.34,
     "median": 27.0,
-    "max": 40
+    "max": 39
   }
 }

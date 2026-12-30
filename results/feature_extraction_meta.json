@@ -1,13 +1,33 @@
 {
+  "generated_at_utc": "2026-12-24T09:59:30.370556+00:00",
+  "git_commit": "d254f0de81fad9b77b9e19102a308f31597eb321",
+  "config_version": "1.1.0",
+  "manifest_sha256": "4a8515e6307ac01e17cb69e18ad8409809fef6005c022ce171e961952037de69",
   "backbone": "mobilenet_v3_small",
   "weights": "IMAGENET1K_V1",
-  "feature_dim": 576,
-  "num_images": 7234,
-  "extraction_time_sec": 90.33,
+  "embedding_dim": 576,
+  "included_splits": [
+    "PV-cal-conformal",
+    "PV-cal-prob",
+    "PV-dev",
+    "PV-fit"
+  ],
+  "excluded_sealed_splits": [
+    "PV-test-ID",
+    "PlantDoc-ext"
+  ],
+  "n_images_extracted": 5436,
+  "counts_by_split": {
+    "PV-cal-conformal": 348,
+    "PV-cal-prob": 348,
+    "PV-dev": 348,
+    "PV-fit": 4392
+  },
   "canonical_classes": [
     "tomato_bacterial_spot",
     "tomato_early_blight",
     "tomato_late_blight",
     "tomato_septoria_leaf_spot"
-  ]
+  ],
+  "elapsed_sec": 58.43
 }

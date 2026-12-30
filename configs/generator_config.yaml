@@ -7,6 +7,13 @@ metadata:
   version: "1.1.0"
   master_seed: 202603
   language_notes: "en_controlled"
+  changelog:
+    - version: "1.0.0"
+      date: "2026-11-18"
+      notes: "Parametri iniziali della proposta: miscela meteo 70% normale troncata / 30% uniforme, rumore gaussiano 3%, missing 10%."
+    - version: "1.1.0"
+      date: "2026-11-22"
+      notes: "Taratura pre-blocco prima del Cancello 3: miscela meteo aggiornata a 85% normale troncata / 15% uniforme; rumore 3%, missing 10%, semi e ontologia note invariati."
   agronomic_references:
     - id: "[11]"
       source: "NC State Extension — Early Blight of Tomato"

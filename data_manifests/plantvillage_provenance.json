@@ -1,0 +1,45 @@
+{
+  "accessed_at_utc": "2026-12-22T17:37:01.774642+00:00",
+  "target_classes": [
+    "Tomato___Bacterial_spot",
+    "Tomato___Early_blight",
+    "Tomato___Late_blight",
+    "Tomato___Septoria_leaf_spot"
+  ],
+  "sources": {
+    "huggingface": {
+      "url": "https://huggingface.co/datasets/mohanty/PlantVillage",
+      "commit_sha": "9e97599868962bd0079b8db4b7f1efa9185fa1e7",
+      "license": "cc-by-sa-3.0"
+    }
+  },
+  "metadata_files": {
+    "color_test.txt": {
+      "relpath": "data_raw/PlantVillage_official_meta/color_test.txt",
+      "size_bytes": 1018650,
+      "sha256": "7a7257dcb5f9456feae6ae81248d29c28f45dc4cd41a00c13a5c5c198c5f2f8b"
+    },
+    "color_train.txt": {
+      "relpath": "data_raw/PlantVillage_official_meta/color_train.txt",
+      "size_bytes": 4151500,
+      "sha256": "c43e0205b321d1c929116f5df1842348ac1e5c4861306e081416785d3c439dbd"
+    },
+    "leaf-map.json": {
+      "relpath": "data_raw/PlantVillage_official_meta/leaf-map.json",
+      "size_bytes": 2429879,
+      "sha256": "3b4b253683c6911744959a3870a92509b1faa1ee34e9f8585e21d0fe6337a25b"
+    },
+    "plant_village.py": {
+      "relpath": "data_raw/PlantVillage_official_meta/plant_village.py",
+      "size_bytes": 7949,
+      "sha256": "872c207c874ad96e3a2e470299abf67e82b15c66e23f9e4e5b1ed784c69567d8"
+    }
+  },
+  "extracted_counts": {
+    "Tomato___Bacterial_spot": 2127,
+    "Tomato___Early_blight": 1000,
+    "Tomato___Late_blight": 1909,
+    "Tomato___Septoria_leaf_spot": 1771
+  },
+  "total_extracted_images": 6807
+}

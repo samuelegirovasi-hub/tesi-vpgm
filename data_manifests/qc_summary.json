@@ -1,42 +1,49 @@
 {
-  "created_at": "2026-11-20T17:33:42.123342",
-  "total_valid_images": 7234,
-  "excluded_count": 22,
-  "phash_threshold": 6,
-  "near_duplicate_images_flagged": 248,
-  "split_counts": {
-    "tomato_bacterial_spot": {
-      "PV-cal-conformal": 107,
-      "PV-cal-prob": 107,
-      "PV-dev": 107,
-      "PV-fit": 1381,
-      "PV-test-ID": 425,
-      "PlantDoc-ext": 101
+  "generated_at_utc": "2026-12-22T20:28:54.446792+00:00",
+  "git_commit": "d254f0de81fad9b77b9e19102a308f31597eb321",
+  "manifest_sha256": "4a8515e6307ac01e17cb69e18ad8409809fef6005c022ce171e961952037de69",
+  "total_manifest_rows": 7235,
+  "total_primary_rows": 7223,
+  "plantvillage_total": 6799,
+  "plantdoc_primary_total": 424,
+  "plantdoc_manual_qc_flagged": 12,
+  "excluded_automatic_total": 21,
+  "cross_split_phash_groups_count": 42,
+  "split_counts_primary": {
+    "PV-cal-conformal": 348,
+    "PV-cal-prob": 348,
+    "PV-dev": 348,
+    "PV-fit": 4392,
+    "PV-test-ID": 1363,
+    "PlantDoc-ext": 424
+  },
+  "plantvillage_leaf_id_source_by_split": {
+    "filename_leaf_day": {
+      "PV-cal-conformal": 16,
+      "PV-cal-prob": 12,
+      "PV-dev": 16,
+      "PV-fit": 117,
+      "PV-test-ID": 51
     },
-    "tomato_early_blight": {
-      "PV-cal-conformal": 50,
-      "PV-cal-prob": 50,
-      "PV-dev": 50,
-      "PV-fit": 650,
-      "PV-test-ID": 200,
-      "PlantDoc-ext": 81
+    "leaf_map": {
+      "PV-cal-conformal": 332,
+      "PV-cal-prob": 336,
+      "PV-dev": 332,
+      "PV-fit": 3039,
+      "PV-test-ID": 1007
     },
-    "tomato_late_blight": {
-      "PV-cal-conformal": 95,
-      "PV-cal-prob": 95,
-      "PV-dev": 95,
+    "unmatched": {
+      "PV-cal-conformal": 0,
+      "PV-cal-prob": 0,
+      "PV-dev": 0,
       "PV-fit": 1236,
-      "PV-test-ID": 380,
-      "PlantDoc-ext": 111
-    },
-    "tomato_septoria_leaf_spot": {
-      "PV-cal-conformal": 89,
-      "PV-cal-prob": 89,
-      "PV-dev": 89,
-      "PV-fit": 1150,
-      "PV-test-ID": 354,
-      "PlantDoc-ext": 142
+      "PV-test-ID": 305
     }
   },
-  "updated_at": "2026-11-22T11:44:20.227375"
+  "plantdoc_primary_by_class": {
+    "tomato_bacterial_spot": 98,
+    "tomato_early_blight": 78,
+    "tomato_late_blight": 110,
+    "tomato_septoria_leaf_spot": 138
+  }
 }

@@ -1,0 +1,157 @@
+{
+  "generated_at_utc": "2026-12-29T16:47:04.142996+00:00",
+  "git_commit": "d254f0de81fad9b77b9e19102a308f31597eb321",
+  "manifest_sha256": "4a8515e6307ac01e17cb69e18ad8409809fef6005c022ce171e961952037de69",
+  "config_version": "1.1.0",
+  "total_discordant_records": 6875,
+  "total_noop_records": 728,
+  "overall_noop_rate": 0.1059,
+  "by_altered_source": [
+    {
+      "altered_source": "note",
+      "n_discordant": 3440,
+      "n_noop": 685,
+      "n_text_noop": 685,
+      "noop_rate": 0.1991
+    },
+    {
+      "altered_source": "weather",
+      "n_discordant": 3435,
+      "n_noop": 43,
+      "n_text_noop": 0,
+      "noop_rate": 0.0125
+    }
+  ],
+  "by_split_and_source": [
+    {
+      "split": "PV-cal-conformal",
+      "altered_source": "note",
+      "n_discordant": 87,
+      "n_noop": 23,
+      "n_text_noop": 23,
+      "noop_rate": 0.2644
+    },
+    {
+      "split": "PV-cal-conformal",
+      "altered_source": "weather",
+      "n_discordant": 87,
+      "n_noop": 1,
+      "n_text_noop": 0,
+      "noop_rate": 0.0115
+    },
+    {
+      "split": "PV-cal-prob",
+      "altered_source": "note",
+      "n_discordant": 87,
+      "n_noop": 25,
+      "n_text_noop": 25,
+      "noop_rate": 0.2874
+    },
+    {
+      "split": "PV-cal-prob",
+      "altered_source": "weather",
+      "n_discordant": 87,
+      "n_noop": 1,
+      "n_text_noop": 0,
+      "noop_rate": 0.0115
+    },
+    {
+      "split": "PV-dev",
+      "altered_source": "note",
+      "n_discordant": 174,
+      "n_noop": 37,
+      "n_text_noop": 37,
+      "noop_rate": 0.2126
+    },
+    {
+      "split": "PV-dev",
+      "altered_source": "weather",
+      "n_discordant": 174,
+      "n_noop": 2,
+      "n_text_noop": 0,
+      "noop_rate": 0.0115
+    },
+    {
+      "split": "PV-fit",
+      "altered_source": "note",
+      "n_discordant": 2197,
+      "n_noop": 437,
+      "n_text_noop": 437,
+      "noop_rate": 0.1989
+    },
+    {
+      "split": "PV-fit",
+      "altered_source": "weather",
+      "n_discordant": 2195,
+      "n_noop": 27,
+      "n_text_noop": 0,
+      "noop_rate": 0.0123
+    },
+    {
+      "split": "PV-test-ID",
+      "altered_source": "note",
+      "n_discordant": 683,
+      "n_noop": 121,
+      "n_text_noop": 121,
+      "noop_rate": 0.1772
+    },
+    {
+      "split": "PV-test-ID",
+      "altered_source": "weather",
+      "n_discordant": 680,
+      "n_noop": 8,
+      "n_text_noop": 0,
+      "noop_rate": 0.0118
+    },
+    {
+      "split": "PlantDoc-ext",
+      "altered_source": "note",
+      "n_discordant": 212,
+      "n_noop": 42,
+      "n_text_noop": 42,
+      "noop_rate": 0.1981
+    },
+    {
+      "split": "PlantDoc-ext",
+      "altered_source": "weather",
+      "n_discordant": 212,
+      "n_noop": 4,
+      "n_text_noop": 0,
+      "noop_rate": 0.0189
+    }
+  ],
+  "by_confounding_pair_and_source": [
+    {
+      "confounding_pair": "bacterial_spot <-> septoria_leaf_spot",
+      "altered_source": "note",
+      "n_discordant": 1968,
+      "n_noop": 599,
+      "n_text_noop": 599,
+      "noop_rate": 0.3044
+    },
+    {
+      "confounding_pair": "bacterial_spot <-> septoria_leaf_spot",
+      "altered_source": "weather",
+      "n_discordant": 1966,
+      "n_noop": 25,
+      "n_text_noop": 0,
+      "noop_rate": 0.0127
+    },
+    {
+      "confounding_pair": "early_blight <-> late_blight",
+      "altered_source": "note",
+      "n_discordant": 1472,
+      "n_noop": 86,
+      "n_text_noop": 86,
+      "noop_rate": 0.0584
+    },
+    {
+      "confounding_pair": "early_blight <-> late_blight",
+      "altered_source": "weather",
+      "n_discordant": 1469,
+      "n_noop": 18,
+      "n_text_noop": 0,
+      "noop_rate": 0.0123
+    }
+  ]
+}
