@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-24T10:00:51.657573+00:00",
-  "git_commit": "d254f0de81fad9b77b9e19102a308f31597eb321",
+  "generated_at_utc": "2026-12-30T21:00:23.572999+00:00",
+  "git_commit": "21a4472316d3572bcefb2bb3795f04ed2794c91e",
   "config_version": "1.1.0",
   "manifest_sha256": "4a8515e6307ac01e17cb69e18ad8409809fef6005c022ce171e961952037de69",
   "included_splits": [
@@ -41,6 +41,12 @@
         "min": 0.9008877282248472,
         "max": 0.9076091738995261
       },
+      "top2_recall": {
+        "mean": 0.985632183908046,
+        "std": 0.002873563218390829,
+        "min": 0.9827586206896551,
+        "max": 0.9885057471264368
+      },
       "accuracy": {
         "mean": 0.9185823754789272,
         "std": 0.0033181049953427046,
@@ -72,6 +78,12 @@
         "std": 0.003579631739884844,
         "min": 0.9008877282248472,
         "max": 0.9076091738995261
+      },
+      "top2_recall": {
+        "mean": 0.985632183908046,
+        "std": 0.002873563218390829,
+        "min": 0.9827586206896551,
+        "max": 0.9885057471264368
       },
       "accuracy": {
         "mean": 0.9185823754789272,
@@ -113,6 +125,12 @@
         "min": 0.9578510693201415,
         "max": 0.9654620911917268
       },
+      "top2_recall": {
+        "mean": 0.9913793103448277,
+        "std": 1.3597399555105182e-16,
+        "min": 0.9913793103448276,
+        "max": 0.9913793103448276
+      },
       "accuracy": {
         "mean": 0.9664750957854406,
         "std": 0.004389440320838904,
@@ -144,6 +162,12 @@
         "std": 0.004084324271589639,
         "min": 0.9578510693201415,
         "max": 0.9654620911917268
+      },
+      "top2_recall": {
+        "mean": 0.9913793103448277,
+        "std": 1.3597399555105182e-16,
+        "min": 0.9913793103448276,
+        "max": 0.9913793103448276
       },
       "accuracy": {
         "mean": 0.9664750957854406,
@@ -247,7 +271,8 @@
           "tomato_early_blight": 0.803921568627451,
           "tomato_late_blight": 0.9278350515463918,
           "tomato_septoria_leaf_spot": 0.9405405405405406
-        }
+        },
+        "top2_recall": 0.9885057471264368
       },
       {
         "seed": 123,
@@ -263,7 +288,8 @@
           "tomato_early_blight": 0.803921568627451,
           "tomato_late_blight": 0.9166666666666666,
           "tomato_septoria_leaf_spot": 0.9289617486338798
-        }
+        },
+        "top2_recall": 0.985632183908046
       },
       {
         "seed": 456,
@@ -279,7 +305,8 @@
           "tomato_early_blight": 0.7884615384615384,
           "tomato_late_blight": 0.9214659685863874,
           "tomato_septoria_leaf_spot": 0.9354838709677419
-        }
+        },
+        "top2_recall": 0.9827586206896551
       }
     ],
     "B1": [
@@ -297,7 +324,8 @@
           "tomato_early_blight": 0.803921568627451,
           "tomato_late_blight": 0.9278350515463918,
           "tomato_septoria_leaf_spot": 0.9405405405405406
-        }
+        },
+        "top2_recall": 0.9885057471264368
       },
       {
         "seed": 123,
@@ -313,7 +341,8 @@
           "tomato_early_blight": 0.803921568627451,
           "tomato_late_blight": 0.9166666666666666,
           "tomato_septoria_leaf_spot": 0.9289617486338798
-        }
+        },
+        "top2_recall": 0.985632183908046
       },
       {
         "seed": 456,
@@ -329,7 +358,8 @@
           "tomato_early_blight": 0.7884615384615384,
           "tomato_late_blight": 0.9214659685863874,
           "tomato_septoria_leaf_spot": 0.9354838709677419
-        }
+        },
+        "top2_recall": 0.9827586206896551
       }
     ]
   },
@@ -348,7 +378,8 @@
           "tomato_early_blight": 0.912621359223301,
           "tomato_late_blight": 0.9641025641025641,
           "tomato_septoria_leaf_spot": 0.978494623655914
-        }
+        },
+        "top2_recall": 0.9913793103448276
       },
       {
         "seed": 123,
@@ -363,7 +394,8 @@
           "tomato_early_blight": 0.9230769230769231,
           "tomato_late_blight": 0.9690721649484536,
           "tomato_septoria_leaf_spot": 0.967032967032967
-        }
+        },
+        "top2_recall": 0.9913793103448276
       },
       {
         "seed": 456,
@@ -378,7 +410,8 @@
           "tomato_early_blight": 0.9230769230769231,
           "tomato_late_blight": 0.9690721649484536,
           "tomato_septoria_leaf_spot": 0.9837837837837838
-        }
+        },
+        "top2_recall": 0.9913793103448276
       }
     ],
     "B1": [
@@ -396,7 +429,8 @@
           "tomato_early_blight": 0.912621359223301,
           "tomato_late_blight": 0.9641025641025641,
           "tomato_septoria_leaf_spot": 0.978494623655914
-        }
+        },
+        "top2_recall": 0.9913793103448276
       },
       {
         "seed": 123,
@@ -412,7 +446,8 @@
           "tomato_early_blight": 0.9230769230769231,
           "tomato_late_blight": 0.9690721649484536,
           "tomato_septoria_leaf_spot": 0.967032967032967
-        }
+        },
+        "top2_recall": 0.9913793103448276
       },
       {
         "seed": 456,
@@ -428,7 +463,8 @@
           "tomato_early_blight": 0.9230769230769231,
           "tomato_late_blight": 0.9690721649484536,
           "tomato_septoria_leaf_spot": 0.9837837837837838
-        }
+        },
+        "top2_recall": 0.9913793103448276
       }
     ]
   }
